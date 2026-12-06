@@ -4,6 +4,7 @@ Every important decision, newest first. Colleagues read this before they work. D
 
 | Date | Decision | Decided by | Why | Status |
 | --- | --- | --- | --- | --- |
+| 2026-12-06 | AWS accounts: start with one account (Session 3 core), grow into an AWS Organization with Management, Log Archive, Security Tooling, Non-production and Production accounts (see "AWS accounts (proposed)" in docs/04-dfd-and-hld.drawio) | AI Security Engineer skill, for Marwan to decide | Separates blast radius between production and everything else, keeps logs where workloads can't delete them, and gives Watchfloor one read-only place to pull from | Draft |
 | 2026-12-06 | Core feature is **Submit and track a claim** (epic KAN, see docs/01-product.md) | Product owner skill, for Marwan to approve | It's the job the company exists for, it touches the most sensitive data (medical evidence), and it exercises the file upload, the roles and the organisation separation | Draft |
 | 2026-12-06 | User stories go in Jira as Tasks labelled `user-story`, as project KAN has no Story issue type | AI agent | Adding an issue type is a project setting change; Marwan can add Story later and convert | Draft |
 | 2026-12-06 | Repo stays **public** (educational use) | Marwan Badawy | Learning project; fake data only, no secrets, gitleaks pre-commit | Agreed |

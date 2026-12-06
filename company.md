@@ -9,6 +9,7 @@ Every skill reads this file first, so the whole team works from the same facts.
 - **Customers:** Calder Valley Haulage and Northgate Bakeries (both fictional employer organisations), whose data must never mix
 - **Roles:** member (an employee of a customer organisation), customer HR admin, claims handler (staff), staff admin (staff), partner (API client)
 - **Product:** public website with login, admin portal for staff, public API for partners (brokers and benefits platforms), AI chatbot on AWS Bedrock that answers policy questions
+- **Security operations:** Watchfloor, an internal security operations console that runs locally, pulls the app's JSON security events (read-only), runs detections and supports alert triage. The AI suggests; the analyst decides.
 - **Data:** structured (organisations, members, policies, claims, decisions, audit events) and unstructured (uploaded fit notes and medical evidence, claim notes, policy PDFs, chatbot transcripts)
 - **Tools:** Jira KAN (lumenmutuals.atlassian.net), Confluence (not set up yet), draw.io, GitHub MercedesAMGGTR/Lumen-Mutual
 - **Security framework:** OWASP ASVS 5.0, plus the OWASP Top 10 for LLM Applications (2025) for the chatbot

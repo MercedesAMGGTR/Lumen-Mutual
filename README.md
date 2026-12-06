@@ -34,6 +34,7 @@ Two fictional customer organisations, Calder Valley Haulage and Northgate Bakeri
 | `docs/01-product.md` | What the app does: roles, permissions, features, MVP |
 | `docs/02-user-flows.md` | User flow for the core feature |
 | `docs/03-requirements.md` | Functional, non-functional and security requirements, with Jira keys |
+| `docs/04-dfd-and-hld.drawio` | Four pages, open in draw.io: DFD level 1, DFD level 2 for the claim feature, high-level design (with Watchfloor), and the proposed AWS account structure |
 | `.claude/skills/` | The AI team: 15 role skills |
 
 Requirements live here; tickets live in Jira project `KAN`.
