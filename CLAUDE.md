@@ -7,7 +7,9 @@ Read this every session, before doing anything.
 - **Confluence:** not set up yet. When it is, the space will be called "Lumen Mutual".
 - **Security framework:** OWASP ASVS 5.0, plus the OWASP Top 10 for LLM Applications (2025) for anything the chatbot does.
 - **Requirements** live in `docs/03-requirements.md`. Product scope is in `docs/01-product.md`, flows in `docs/02-user-flows.md`.
-- **Decisions** go in `decisions.md`, newest first.
+- **Decisions** go in `decisions.md`, newest first. Architecture decision records are in `docs/adr/`.
+- **Security:** the threat model is in `docs/security/`. Its proposed requirements (SR-09 onwards) apply only once Marwan has approved them and they are in `docs/03-requirements.md`.
+- **Demos:** follow `docs/07-demo-plan.md`.
 - **AI team:** role skills are in `.claude/skills/`. The AI Security Engineer skill is always on.
 
 ## Rules

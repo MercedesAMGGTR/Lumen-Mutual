@@ -2,7 +2,7 @@
 
 | Field | Value |
 | --- | --- |
-| Status | Proposed, needs Marwan's decision |
+| Status | Accepted (version 2) |
 | Date | 2026-12-06 |
 | Jira | KAN-34 |
 | Related | SR-05 |
@@ -13,7 +13,7 @@ SR-05 needs retrieval partitioned by organisation. The HLD proposes Bedrock Know
 
 ## Decision
 
-Keep the HLD's Bedrock Knowledge Base proposal for production and choose its vector store in this ADR before Session 3. Requirement: no always-on charge in the demo profile.
+Option B, chosen by Marwan on 2026-12-06: store policy-document embeddings in pgvector in the existing RDS PostgreSQL database, with row-level security on `org_id`, and do retrieval in the chat service. Embeddings come from Titan Text Embeddings V2 in eu-west-2. No extra service and no always-on charge. The HLD was updated to match.
 
 ## Alternatives considered
 
@@ -39,3 +39,4 @@ A technology change to the HLD only if Marwan chooses option B.
 | Version | Date | Change |
 | --- | --- | --- |
 | 1 | 2026-12-06 | First version |
+| 2 | 2026-12-06 | Accepted option B, pgvector in RDS PostgreSQL |
