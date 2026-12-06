@@ -1,7 +1,7 @@
-# 01 · Product: what Lumen Mutual's app does
+# 01 Product: what Lumen Mutual's app does
 
 > Fictional company for training purposes. All data is simulated.
-> Version 2 · Owner: Product owner skill, for Marwan Badawy (AI Security Engineer) · Status: **Draft, not signed off** · 2026-12-06
+> Version 3 · Owner: Product owner skill, for Marwan Badawy (AI Security Engineer) · Status: **Draft, not signed off** · 2026-12-06
 
 ## 1. What the app does
 
@@ -16,7 +16,7 @@ Lumen Mutual's claims platform lets an insured employee (a member) claim income-
 | **Claims handler** (Lumen Mutual staff) | Admin portal | Claims and evidence for the organisations they're assigned to | Request more information, add internal notes, approve or reject a claim with a reason | Decide a claim they submitted or that belongs to someone they're linked to; see organisations they aren't assigned to; change a decision without a new audited decision; delete evidence |
 | **Staff admin** (Lumen Mutual staff) | Admin portal | Organisations, staff accounts, assignments, audit log | Create customer organisations and their first HR admin; create staff accounts; assign handlers to organisations | Open medical evidence; decide claims; turn off audit logging; act without MFA |
 | **Partner** (broker or benefits platform, API client) | Public API | Policy status and claim status (reference, state, dates) for the organisations they're authorised for | Read policy and claim status | Read evidence, notes or member contact details; write anything; read organisations they're not authorised for |
-| **Chatbot** (AI actor on AWS Bedrock) | Behind the website | The member's own organisation's policy documents only | Answer policy questions, point the member to the right page | Read claims, evidence or any other member's data; take actions on a claim; answer from another organisation's documents |
+| **Chatbot** (AI actor on AWS Bedrock) | Behind the website, in its own trust zone TB-AI (docs/05) | The member's own organisation's policy documents only | Answer policy questions, point the member to the right page, call read-only policy look-up tools for the member's own policy | Read claims, evidence or any other member's data; take actions on a claim; answer from another organisation's documents |
 
 ## 3. Features
 
@@ -26,7 +26,7 @@ Lumen Mutual's claims platform lets an insured employee (a member) claim income-
 | F2 | **Submit and track a claim**, with evidence upload (**core feature**) | Members; claims handlers act on it in F3 | MVP | KAN-5 |
 | F3 | Admin portal: claims queue, review and decision | Claims handlers | MVP | KAN-6 |
 | F4 | Organisation and member management | Staff admins, HR admins | MVP | KAN-7 |
-| F5 | Policy chatbot on AWS Bedrock | Members | MVP | KAN-8 |
+| F5 | AI assistant (policy chatbot) on Amazon Bedrock, in trust zone TB-AI; see docs/05, ADR-013, ADR-014 and ADR-025 | Members | MVP design; built after F2 | KAN-8 |
 | F6 | Partner API (read-only policy and claim status) | Partners | MVP | KAN-9 |
 | F7 | Security event logging (JSON): login succeeded, login failed, access denied, plus claim and evidence events | Lumen Mutual security (Marwan) | MVP | KAN-10 |
 | F8 | Email and SMS notifications on claim status | Members | Later | – |
@@ -72,3 +72,4 @@ Lumen Mutual's claims platform lets an insured employee (a member) claim income-
 | --- | --- | --- |
 | 1 | 2026-12-06 | First draft |
 | 2 | 2026-12-06 | Added AS-09 and AS-10 for deployment profiles (KAN-31). No existing rows changed |
+| 3 | 2026-12-06 | Chatbot role and F5 describe the AI assistant in its own trust zone TB-AI (docs/05), designed now and built after F2; heading style (KAN-5). No IDs changed |

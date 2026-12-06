@@ -1,7 +1,7 @@
 # Architecture decision records
 
 > Fictional company for training purposes. Designed for production, built by Marwan Badawy, deployed on demand for demonstration.
-> Version 1 · Jira: KAN-34 · 2026-12-06
+> Version 2 · Jira: KAN-34, KAN-5 · 2026-12-06
 
 One record per service or major choice on the production design. Status "Proposed" means the record waits for Marwan's decision; once agreed, the status changes to "Accepted" and a line is added to the record's change history. IDs are never reused.
 
@@ -31,9 +31,11 @@ One record per service or major choice on the production design. Status "Propose
 | [ADR-022](ADR-022-github-pages-for-the-showcase-profile.md) | GitHub Pages for the showcase profile | Proposed |
 | [ADR-023](ADR-023-docker-compose-for-the-local-profile.md) | Docker Compose for the local profile | Proposed |
 | [ADR-024](ADR-024-uptime-monitoring-for-nfr-02.md) | Uptime monitoring for NFR-02 | Proposed |
+| [ADR-025](ADR-025-amazon-bedrock-guardrails-for-the-ai-assistant.md) | Amazon Bedrock Guardrails for the AI assistant | Proposed |
 
 ## Change history
 
 | Version | Date | Change |
 | --- | --- | --- |
 | 1 | 2026-12-06 | ADR-001 to ADR-024 created (KAN-34) |
+| 2 | 2026-12-06 | ADR-025 added for the AI assistant guardrails (KAN-5) |
