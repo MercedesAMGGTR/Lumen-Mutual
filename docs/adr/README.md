@@ -20,7 +20,7 @@ One record per service or major choice on the production design. Status "Propose
 | [ADR-011](ADR-011-amazon-s3-with-aws-kms-for-evidence-and-quarantine-stores.md) | Amazon S3 with AWS KMS for evidence and quarantine stores | Proposed |
 | [ADR-012](ADR-012-malware-scanning-with-clamav-in-the-scan-worker.md) | Malware scanning with ClamAV in the scan worker | Proposed, needs Marwan's decision |
 | [ADR-013](ADR-013-amazon-bedrock-for-the-chatbot-model.md) | Amazon Bedrock for the chatbot model | Proposed |
-| [ADR-014](ADR-014-retrieval-store-for-policy-documents.md) | Retrieval store for policy documents | Proposed, needs Marwan's decision |
+| [ADR-014](ADR-014-retrieval-store-for-policy-documents.md) | Retrieval store for policy documents | Accepted |
 | [ADR-015](ADR-015-amazon-cloudwatch-logs-and-aws-cloudtrail-for-audit-logging.md) | Amazon CloudWatch Logs and AWS CloudTrail for audit logging | Proposed |
 | [ADR-016](ADR-016-aws-secrets-manager-for-application-secrets.md) | AWS Secrets Manager for application secrets | Proposed |
 | [ADR-017](ADR-017-aws-budgets-zero-spend-alarm.md) | AWS Budgets zero-spend alarm | Proposed |
@@ -38,4 +38,4 @@ One record per service or major choice on the production design. Status "Propose
 | Version | Date | Change |
 | --- | --- | --- |
 | 1 | 2026-12-06 | ADR-001 to ADR-024 created (KAN-34) |
-| 2 | 2026-12-06 | ADR-025 added for the AI assistant guardrails (KAN-5) |
+| 2 | 2026-12-06 | ADR-014 accepted; ADR-013 updated with in-region model research |

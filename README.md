@@ -143,31 +143,18 @@ Sensitive data the controls protect:
 
 | Data | Classification |
 | --- | --- |
-| Medical evidence and fit notes | Restricted |
-| Claim details, salary and bank details | Confidential |
-| Member identity and contact details | Confidential |
-| Chatbot transcripts (may contain any of the above) | Confidential |
-
-## Key flows
-
-### Cross-organisation request refused and logged (SR-01)
-
-```mermaid
-%%{init: {'theme': 'base', 'themeVariables': {'actorBkg': '#F2F4F7', 'actorBorder': '#334155', 'actorTextColor': '#1E293B', 'actorLineColor': '#64748B', 'signalColor': '#64748B', 'signalTextColor': '#64748B', 'labelBoxBkgColor': '#F2F4F7', 'labelBoxBorderColor': '#334155', 'labelTextColor': '#1E293B', 'loopTextColor': '#64748B', 'noteBkgColor': '#FFFFFF', 'noteBorderColor': '#334155', 'noteTextColor': '#1E293B', 'activationBkgColor': '#F2F4F7', 'activationBorderColor': '#334155', 'sequenceNumberColor': '#FFFFFF', 'fontFamily': 'Arial, sans-serif'}}}%%
-sequenceDiagram
-    participant M as Northgate member
-    participant E as CloudFront and WAF
-    participant A as Member API
-    participant D as PostgreSQL
-    participant L as Security event log
-    M->>E: GET claim of a Calder Valley member
-    E->>A: Forward with session token
-    A->>A: Take org_id from verified token
-    A->>D: Select claim where id and org_id match
-    D-->>A: No row (row-level security also applies)
-    A->>L: access_denied event as JSON
-    A-->>M: 404 Not found
-```
+| `company.md` | Company facts every AI skill reads first |
+| `CLAUDE.md` | Agent rules: Jira key, framework, "no code without a linked Jira story" |
+| `decisions.md` | Decisions log, newest first |
+| `docs/01-product.md` | What the app does: roles, permissions, features, MVP |
+| `docs/02-user-flows.md` | User flow for the core feature |
+| `docs/03-requirements.md` | Functional, non-functional and security requirements, with Jira keys |
+| `docs/04-dfd-and-hld.drawio` | Four pages, open in draw.io: DFD level 1, DFD level 2 for the claim feature, high-level design (with Watchfloor), and the AWS account structure |
+| `docs/06-deployment-profiles.md` | Production, demo, showcase and local profiles; what differs, the risk accepted, cost and teardown |
+| `docs/07-demo-plan.md` | Pre-flight checks, smoke test, live script, fallback and teardown for a demonstration |
+| `docs/adr/` | Architecture decision records, one per service |
+| `docs/security/` | Threat model and security work |
+| `.claude/skills/` | The AI team: 15 role skills |
 
 ### AI assistant refuses a prompt injection (SR-09, SR-10, SR-12)
 
@@ -244,7 +231,20 @@ flowchart TB
 
 Only fake seed data is used in every profile. Details, accepted risks and teardown: [docs/06-deployment-profiles.md](docs/06-deployment-profiles.md); demonstration script: [docs/07-demo-plan.md](docs/07-demo-plan.md).
 
-## Requirements
+## Status
+
+Planning and design are complete for the claims feature. Open items before building:
+
+| Item | Where | Owner |
+| --- | --- | --- |
+| Review and sign off threat model v1, approve SR-09 to SR-44 and SR-05 version 2 | `docs/security/2026-12-06_threat-model_v1.md` | Marwan |
+| Answer threat model questions Q-01 to Q-05 | Same document, section 13 | Marwan |
+| Decide the malware scanner | ADR-012 | Marwan |
+| Accept or reduce the demo monitoring gap | DP-03 in `docs/06-deployment-profiles.md` | Marwan |
+| Data model with `org_id` on every customer table | `docs/05-data-model.md` (to write) | Data engineer skill |
+| Architecture v2 (level 0 and AI DFDs, entity catalogue, network tiers) | Approved plan, not yet built | Architect skill |
+
+## Secret scanning
 
 | Type | Count | Examples |
 | --- | --- | --- |
