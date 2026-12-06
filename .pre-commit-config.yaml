@@ -1,0 +1,8 @@
+# Secret scanning on every commit. Install once with:
+#   pip install pre-commit && pre-commit install
+# Never bypass with --no-verify.
+repos:
+  - repo: https://github.com/gitleaks/gitleaks
+    rev: v8.21.2
+    hooks:
+      - id: gitleaks
