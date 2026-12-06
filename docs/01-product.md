@@ -1,7 +1,7 @@
 # 01 · Product: what Lumen Mutual's app does
 
 > Fictional company for training purposes. All data is simulated.
-> Version 1 · Owner: Product owner skill, for Marwan Badawy (AI Security Engineer) · Status: **Draft, not signed off** · 2026-12-06
+> Version 2 · Owner: Product owner skill, for Marwan Badawy (AI Security Engineer) · Status: **Draft, not signed off** · 2026-12-06
 
 ## 1. What the app does
 
@@ -63,3 +63,12 @@ Lumen Mutual's claims platform lets an insured employee (a member) claim income-
 | AS-06 | Accepted evidence files: PDF, JPEG, PNG, up to 10 MB each, up to 5 per claim | Draft |
 | AS-07 | UK-only service; data stays in an AWS UK region (eu-west-2) | Draft |
 | AS-08 | Repo is public for learning; no secrets and no real data in it | Agreed |
+| AS-09 | Designed for production, deployed on demand: production is designed and documented but not run; demo, showcase and local profiles must cost nothing out of pocket (docs/06-deployment-profiles.md) | Agreed |
+| AS-10 | The demo profile runs in Marwan's existing AWS account, on the AWS Free plan or within Free Tier credits; it is not created until the pre-flight check confirms this | Agreed |
+
+## Change history
+
+| Version | Date | Change |
+| --- | --- | --- |
+| 1 | 2026-12-06 | First draft |
+| 2 | 2026-12-06 | Added AS-09 and AS-10 for deployment profiles (KAN-31). No existing rows changed |
