@@ -14,7 +14,8 @@ Every skill reads this file first, so the whole team works from the same facts.
 - **Tools:** Jira KAN (lumenmutuals.atlassian.net), Confluence (not set up yet), draw.io, GitHub MercedesAMGGTR/Lumen-Mutual
 - **Security framework:** OWASP ASVS 5.0, plus the OWASP Top 10 for LLM Applications (2025) for the chatbot
 - **Delivery model:** designed for production, built by Marwan Badawy, deployed on demand for demonstration. Profiles: production (designed, not run), demo, showcase, local. Security never differs between profiles (docs/06-deployment-profiles.md).
-- **Current phase:** plan (Session 2: requirements)
+- **AI assistant:** policy chatbot on Amazon Bedrock in eu-west-2, in-region models only (no cross-region inference); answers streamed; one read-only "my claim status" tool using the member's own token; retrieval from pgvector filtered by organisation; chat history kept 30 days; guardrails as application checks plus Bedrock Guardrails if available in-region.
+- **Current phase:** Session 2 complete; threat model v1 drafted (docs/security). Next: Session 3 build of the demo profile.
 
 ## Company story (draft)
 
