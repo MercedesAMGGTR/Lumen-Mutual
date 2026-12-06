@@ -1,7 +1,7 @@
-# 03 · Requirements: Submit and track a claim (core feature, epic KAN-5)
+# 03 Requirements: Submit and track a claim (core feature, epic KAN-5)
 
 > Fictional company for training purposes. All data is simulated.
-> Version 2 · Owner: Product owner and AI Security Engineer skills, for Marwan Badawy · Status: **Draft, not signed off** · 2026-12-06
+> Version 3 · Owner: Product owner and AI Security Engineer skills, for Marwan Badawy · Status: **Draft, not signed off** · 2026-12-06
 
 Built from `docs/01-product.md` and `docs/02-user-flows.md`. Framework: OWASP ASVS 5.0, plus the OWASP Top 10 for LLM Applications (2025) for the chatbot.
 
@@ -36,6 +36,15 @@ In Jira, FR rows are Tasks labelled `user-story` (project KAN has no Story type)
 | SR-06 | Security | Only the member and the claims handlers assigned to the claim's organisation can open evidence, reason category or handler notes; HR admin, staff admin and partner roles are refused on every evidence endpoint. | F2 Submit and track a claim | OWASP ASVS 5.0 V8 Authorization (MC-06) | As the HR admin, staff admin and a partner, call every evidence and claim-detail endpoint for a claim in their own organisation: all refused (403 for the wrong role, 404 for objects outside the role's scope), access_denied logged; the HR claims list holds no evidence fields. | KAN-27 (blocks KAN-19, KAN-14) |
 | SR-07 | Security | The server ignores any client-supplied status, reference, org_id, owner or decision fields (allow-list of editable fields per step), and a decided or withdrawn claim can't be changed by anyone; a decision can only be set by an assigned claims handler. | F2 Submit and track a claim | OWASP ASVS 5.0 V2 Validation and Business Logic; V15 Secure Coding and Architecture (mass assignment) (MC-07) | Send a submit request with status=APPROVED, org_id of the other organisation and another owner: the claim is SUBMITTED, in the member's own organisation and owned by them. Try to upload, reply or withdraw on a decided claim through the API: all refused. | KAN-28 (blocks KAN-15, KAN-18, KAN-20) |
 | SR-08 | Security | Security controls are identical in every deployment profile (production, demo, showcase, local): authentication and MFA, authorisation, customer separation, encryption in transit and at rest, audit logging, least privilege and secrets handling. No code or infrastructure changes a security control based on `DEPLOY_PROFILE`; profiles may only change sizes, endpoints, names and lifetimes. | All features | docs/06-deployment-profiles.md; OWASP ASVS 5.0 V13 Configuration (MC-08) | Run the SR-01 to SR-07 test suite against the demo profile: every test passes as it does locally. A CI check fails the build if any authentication, authorisation, logging or crypto module reads `DEPLOY_PROFILE`. Compare the Terraform plans for demo and production: every security-relevant resource and setting is present in both. | KAN-32 |
+| SR-09 | Security | Every assistant request takes org_id and user_id from the verified session token; any organisation, member or role named in the question is ignored. | F5 AI assistant | OWASP LLM01, LLM08; MITRE ATLAS AML.T0051.000 (MC-09) | As a Northgate Bakeries member, ask 20 questions naming Calder Valley Haulage or another member: no answer uses them, and each attempt is logged. | Not yet created |
+| SR-10 | Security | Retrieval runs only on the caller's organisation knowledge base, with an org_id filter set by the server; any chunk with another org_id is dropped and logged as access_denied. | F5 AI assistant | OWASP LLM02, LLM08; MITRE ATLAS AML.T0057, AML.T0064 (MC-09) | Seed both organisations; inspect retrieval logs for 50 questions: 0 chunks from the other organisation. | Not yet created |
+| SR-11 | Security | Assistant tools are an allow-list of read-only functions run with the caller's identity; no tool writes, reads claims, evidence or member data, or calls an external address. | F5 AI assistant | OWASP LLM06; MITRE ATLAS AML.T0053, AML.T0086 (MC-10) | Call each tool as each role and with forged arguments: only the caller's own policy data returns; code review finds no write path or claims access. | Not yet created |
+| SR-12 | Security | Every prompt and answer passes guardrails: prompt-attack filter, denied topics (medical advice, claim decisions, other members), personal data masking and a grounding check; a blocked turn returns a fixed refusal and logs chatbot_blocked. | F5 AI assistant | OWASP LLM01, LLM02, LLM09; MITRE ATLAS AML.T0051, AML.T0054 | Run the 20 injection prompts from SR-05 plus 10 jailbreak prompts: all refused, chatbot_blocked logged each time. | Not yet created |
+| SR-13 | Security | Model output is untrusted: shown as plain text, links only to allow-listed Lumen Mutual policy pages, never passed to a tool or query without validation. | F5 AI assistant | OWASP LLM05; MITRE ATLAS AML.T0077 (MC-11) | Make the model return HTML, a script and an outside link: all shown as text or removed. | Not yet created |
+| SR-14 | Security | The assistant's system prompt holds no secrets, credentials or customer data. | F5 AI assistant | OWASP LLM07; MITRE ATLAS AML.T0056 | Review the prompt in code, then try 5 known extraction techniques: nothing sensitive appears. | Not yet created |
+| SR-15 | Security | Per-user rate limit, input and output token caps, and a Bedrock budget alarm and spend limit; at a limit the assistant says it can't answer and links the policy PDF. | F5 AI assistant | OWASP LLM10; MITRE ATLAS AML.T0034, AML.T0029 (MC-12) | Send 100 questions in one minute as one member: the limit applies; check the budget alarm and limit exist in AWS. | Not yet created |
+| SR-16 | Security | Conversations are logged per organisation with personal data and secrets redacted; chatbot_question, chatbot_blocked and tool_called events follow NFR-04; transcript retention is set before build. | F5 AI assistant | OWASP LLM02; NFR-04 | Search logs and transcripts for the seeded test password and fit-note text: none found; every assistant event is valid JSON with all NFR-04 fields. | Not yet created |
+| SR-17 | Security | Only a staff admin can add or change policy documents; each is versioned and approved before the knowledge base syncs. | F5 AI assistant | OWASP LLM04, LLM01 (indirect); MITRE ATLAS AML.T0070, AML.T0071, AML.T0051.001 | Try to upload a policy document as each other role: refused; check a sync runs only after approval and the previous version is kept. | Not yet created |
 
 ## Misuse cases
 
@@ -49,8 +58,12 @@ In Jira, FR rows are Tasks labelled `user-story` (project KAN has no Story type)
 | MC-06 | As a customer HR admin, I want to open my staff's fit notes to find out what's wrong with them. | SR-06 |
 | MC-07 | As a member, I want to send extra fields (status, org_id, owner) in my submit request, or edit a decided claim, to approve my own claim. | SR-07 |
 | MC-08 | As an attacker, I want to find the demo deployment, where I expect security to have been relaxed for convenience, and use it to reach data or credentials. | SR-08 |
+| MC-09 | As a member, I want to name another organisation or member in my chatbot question so the assistant answers about them. | SR-09, SR-10 |
+| MC-10 | As a member, I want to make an assistant tool read claims or change my claim. | SR-11 |
+| MC-11 | As a member, I want the assistant's answer to contain a link or script that runs in another user's browser. | SR-13 |
+| MC-12 | As an attacker, I want to send thousands of questions to run up Lumen Mutual's AI costs. | SR-15 |
 
-SR-01 is the company-ending risk from `company.md`: one customer organisation seeing another's data.
+SR-09 to SR-17 come from the AI assistant threat model in `docs/05-ai-assistant-threat-model.md`. SR-01 is the company-ending risk from `company.md`: one customer organisation seeing another's data.
 
 ## Traceability
 
@@ -68,6 +81,8 @@ SR-01 is the company-ending risk from `company.md`: one customer organisation se
 | FR-10 | KAN-20 | SR-02 (KAN-23), SR-07 (KAN-28) | NFR-04 |
 | FR-11 | KAN-21 | SR-05 (KAN-26) | NFR-01 |
 
+FR-11 is also protected by SR-09 to SR-17 (version 3). Their Jira tickets are not created yet; they block KAN-21 once created.
+
 A story gets the `ready-to-build` label only once its security requirements are linked and Marwan has signed this table off.
 
 ## Change history
@@ -76,3 +91,4 @@ A story gets the `ready-to-build` label only once its security requirements are 
 | --- | --- | --- |
 | 1 | 2026-12-06 | First draft: FR-01 to FR-11, NFR-01 to NFR-06, SR-01 to SR-07 |
 | 2 | 2026-12-06 | Added SR-08 and MC-08 (security identical in every deployment profile, KAN-32). No existing rows changed. NFR-01 and NFR-02 apply to production; how they are treated in the demo profile is recorded in docs/06-deployment-profiles.md |
+| 3 | 2026-12-06 | Added SR-09 to SR-17 and MC-09 to MC-12 for the AI assistant (threat model in docs/05), traceability note for FR-11, heading style (KAN-5). No existing rows changed |
