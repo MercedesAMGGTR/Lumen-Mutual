@@ -1,6 +1,8 @@
 # Lumen Mutual
 
 > Fictional company for training purposes, built in the Cyber Agoge Project Build Room. All data is simulated.
+>
+> **Designed for production, built by me, deployed on demand for demonstration.**
 
 Lumen Mutual is a fictional mutual insurer in London. It gives employer organisations group income-protection cover. When an insured employee is signed off sick, they claim through Lumen Mutual and get part of their salary paid while they recover.
 
@@ -38,6 +40,19 @@ Two fictional customer organisations, Calder Valley Haulage and Northgate Bakeri
 | `.claude/skills/` | The AI team: 15 role skills |
 
 Requirements live here; tickets live in Jira project `KAN`.
+
+## How it runs
+
+One architecture and one codebase describe the full production system. Environments differ only by configuration, never by security.
+
+| Profile | What it is | Cost |
+| --- | --- | --- |
+| Production | The full design: documented, planned with Terraform, not run | Estimated only |
+| Demo | Same modules in one AWS account, small sizes, created before a demonstration and destroyed after | Nothing out of pocket (AWS Free plan credits) |
+| Showcase | Static front end and a recorded walkthrough, always on | Free |
+| Local | The app on a laptop | Free |
+
+Details, accepted risks and teardown: `docs/06-deployment-profiles.md`.
 
 ## Secret scanning
 

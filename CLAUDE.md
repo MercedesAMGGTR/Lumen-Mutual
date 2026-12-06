@@ -12,6 +12,10 @@ Read this every session, before doing anything.
 
 ## Rules
 
+- **Design for production, deploy on demand.** Diagrams, decisions and code describe the full production system. Profiles (production, demo, showcase, local) differ only by configuration such as `infra/envs/<profile>/profile.tfvars`, using the same modules. See `docs/06-deployment-profiles.md`.
+- **Security never differs between profiles** (SR-08): authentication and MFA, authorisation, customer separation, encryption, audit logging, least privilege and secrets handling are identical everywhere. Never write code or infrastructure that changes a security control based on `DEPLOY_PROFILE`.
+- **Never deploy or delete cloud resources without Marwan's go for that specific run.** Plans and dry runs are fine; `apply` and `destroy` need an explicit yes each time.
+- **Running profiles must cost nothing out of pocket.** Check the cost section of `docs/06-deployment-profiles.md` before adding any service.
 - **No code without a linked Jira story.** A story is ready to build only when it has the `ready-to-build` label, and that label goes on only once its security requirements are linked.
 - Every commit message starts with a Jira key, e.g. `KAN-4 docs: ...`, followed by `feat:`, `fix:`, `sec:`, `docs:` or `chore:`.
 - Show the user the diff before every commit. Never commit or push without their review.
